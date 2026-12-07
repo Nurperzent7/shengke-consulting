@@ -59,6 +59,13 @@ export function ConsultationForm({
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
       <form onSubmit={onSubmit} className="space-y-4 rounded-[1.75rem] surface-card p-6 md:p-8">
+        {/* Honeypot for bots — keep visually hidden */}
+        <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0">
+          <label>
+            Website
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={dict.consultation.name} name="name" required className={fieldClass} />
           <Field label={dict.consultation.company} name="company" className={fieldClass} />
