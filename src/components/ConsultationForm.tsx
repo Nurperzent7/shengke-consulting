@@ -3,16 +3,19 @@
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { serviceSlugs, type Locale } from "@/lib/constants";
-import { localizedPath } from "@/lib/i18n";
+import { localizedPath } from "@/lib/locale-path";
+import type { SiteContacts } from "@/lib/site-types";
 import type { Messages } from "@/messages/types";
 import { WeChatPanel } from "@/components/WeChatPanel";
 
 export function ConsultationForm({
   locale,
   dict,
+  contacts,
 }: {
   locale: Locale;
   dict: Messages;
+  contacts: SiteContacts;
 }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [consent, setConsent] = useState(false);
@@ -135,7 +138,7 @@ export function ConsultationForm({
         <div className="eyebrow mb-4">WeChat</div>
         <h3 className="display text-2xl font-semibold text-navy">{dict.common.wechat}</h3>
         <div className="mt-5">
-          <WeChatPanel dict={dict} embedded />
+          <WeChatPanel dict={dict} contacts={contacts} embedded />
         </div>
       </div>
     </div>

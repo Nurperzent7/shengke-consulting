@@ -54,7 +54,13 @@ export const locales = ["kk", "ru", "en", "zh"];
 URL: `/admin`
 
 Вход по `APP_ADMIN_TOKEN`.
-Там видны заявки с `/consultation`, статусы и быстрый переход в WhatsApp/email.
+
+Разделы:
+- **Контент сайта** — тексты блоков (hero, stats, about, team, cases…) по языкам KK/RU/EN/ZH
+- **Контакты** — телефоны, email, WeChat, адреса, 2ГИС
+- **Заявки** — лиды с `/consultation`, статусы, WhatsApp/email
+
+Правки пишутся в Postgres (`DATABASE_URL`) и сразу видны на сайте.
 
 ## 7. Формы и SEO
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getLocale, t } from "@/lib/i18n";
+import { getLocale, tAsync } from "@/lib/i18n";
+import { getSiteContacts } from "@/lib/site-content";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { PageHero } from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
@@ -11,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const dict = await tAsync(locale);
   return pageMetadata(locale, "/consultation", dict.pageMeta.consultation);
 }
 
@@ -22,7 +23,7 @@ export default async function ConsultationPage({
 }) {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const [dict, contacts] = await Promise.all([tAsync(locale), getSiteContacts()]);
 
   return (
     <div>
@@ -34,7 +35,7 @@ export default async function ConsultationPage({
 
       <section className="section-pad bg-soft/60">
         <div className="container-page max-w-5xl">
-          <ConsultationForm locale={locale} dict={dict} />
+          <ConsultationForm locale={locale} dict={dict} contacts={contacts} />
         </div>
       </section>
     </div>

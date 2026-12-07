@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { contacts } from "@/lib/constants";
-import { getLocale, localizedPath, t } from "@/lib/i18n";
+import { getLocale, localizedPath, tAsync } from "@/lib/i18n";
+import { getSiteContacts } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { WeChatPanel } from "@/components/WeChatPanel";
@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const dict = await tAsync(locale);
   return pageMetadata(locale, "/contact", dict.pageMeta.contact);
 }
 
@@ -25,7 +25,7 @@ export default async function ContactPage({
 }) {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const [dict, contacts] = await Promise.all([tAsync(locale), getSiteContacts()]);
 
   return (
     <div>
@@ -131,7 +131,7 @@ export default async function ContactPage({
 
             <div className="surface-card rounded-[1.5rem] p-6 md:p-7">
               <h2 className="mb-4 text-lg font-semibold text-navy">{dict.common.wechat}</h2>
-              <WeChatPanel dict={dict} embedded />
+              <WeChatPanel dict={dict} contacts={contacts} embedded />
             </div>
 
             <div className="overflow-hidden rounded-[1.5rem] surface-card">

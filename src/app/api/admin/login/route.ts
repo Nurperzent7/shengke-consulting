@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE,
+  createSessionCookieValue,
   getAdminToken,
   isValidAdminToken,
-  sessionFromToken,
 } from "@/lib/admin-auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
@@ -35,10 +35,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid_token" }, { status: 401 });
   }
 
+  const session = await createSessionCookieValue();
+  if (!session) {
+    return NextResponse.json({ ok: false, error: "admin_token_not_configured" }, { status: 503 });
+  }
+
   const response = NextResponse.json({ ok: true });
   response.cookies.set({
     name: ADMIN_COOKIE,
-    value: sessionFromToken(token),
+    value: session,
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

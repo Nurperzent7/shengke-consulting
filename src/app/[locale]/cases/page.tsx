@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLocale, t } from "@/lib/i18n";
+import { getLocale, tAsync } from "@/lib/i18n";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PageHero } from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const dict = await tAsync(locale);
   return pageMetadata(locale, "/cases", dict.pageMeta.cases);
 }
 
@@ -22,7 +22,7 @@ export default async function CasesPage({
 }) {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const dict = await tAsync(locale);
 
   return (
     <div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { serviceSlugs, type ServiceSlug } from "@/lib/constants";
-import { getLocale, localizedPath, t } from "@/lib/i18n";
+import { getLocale, localizedPath, tAsync } from "@/lib/i18n";
 import { PageHero } from "@/components/PageHero";
 
 export function generateStaticParams() {
@@ -18,7 +18,7 @@ export default async function ServiceDetailPage({
 }) {
   const { locale: raw, slug } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const dict = await tAsync(locale);
 
   if (!serviceSlugs.includes(slug as ServiceSlug)) notFound();
   const item = dict.services.items[slug as ServiceSlug];

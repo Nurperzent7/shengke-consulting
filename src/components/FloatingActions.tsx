@@ -2,11 +2,17 @@
 
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
-import { contacts } from "@/lib/constants";
+import type { SiteContacts } from "@/lib/site-types";
 import type { Messages } from "@/messages/types";
 import { WeChatPanel } from "@/components/WeChatPanel";
 
-export function FloatingActions({ dict }: { dict: Messages }) {
+export function FloatingActions({
+  dict,
+  contacts,
+}: {
+  dict: Messages;
+  contacts: SiteContacts;
+}) {
   const [wechatOpen, setWechatOpen] = useState(false);
 
   return (
@@ -43,7 +49,7 @@ export function FloatingActions({ dict }: { dict: Messages }) {
             </button>
             <div className="eyebrow mb-3">WeChat</div>
             <h3 className="display mb-4 text-2xl font-semibold text-navy">{dict.common.wechat}</h3>
-            <WeChatPanel dict={dict} />
+            <WeChatPanel dict={dict} contacts={contacts} />
           </div>
         </div>
       )}

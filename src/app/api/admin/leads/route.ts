@@ -3,7 +3,7 @@ import { isAuthorizedRequest } from "@/lib/admin-auth";
 import { leadStats, listLeads, type LeadStatus } from "@/lib/leads";
 
 export async function GET(request: Request) {
-  if (!isAuthorizedRequest(request)) {
+  if (!(await isAuthorizedRequest(request))) {
     return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
 

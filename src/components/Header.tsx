@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import type { Locale } from "@/lib/constants";
-import { localizedPath } from "@/lib/i18n";
+import { localizedPath } from "@/lib/locale-path";
 import type { Messages } from "@/messages/types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";

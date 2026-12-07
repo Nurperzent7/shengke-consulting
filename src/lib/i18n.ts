@@ -1,5 +1,8 @@
 import { defaultLocale, locales, type Locale } from "./constants";
+import { getMessages } from "@/lib/site-content";
 import { messages } from "@/messages";
+
+export { localizedPath } from "@/lib/locale-path";
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
@@ -10,12 +13,11 @@ export function getLocale(param?: string): Locale {
   return defaultLocale;
 }
 
+/** Sync baseline (build-time / fallback). Prefer `tAsync` in request paths. */
 export function t(locale: Locale) {
   return messages[locale];
 }
 
-export function localizedPath(locale: Locale, path = "") {
-  const clean = path.startsWith("/") ? path : `/${path}`;
-  if (clean === "/") return `/${locale}`;
-  return `/${locale}${clean}`;
+export async function tAsync(locale: Locale) {
+  return getMessages(locale);
 }

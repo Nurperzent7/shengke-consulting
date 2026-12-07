@@ -1,10 +1,19 @@
 import Link from "next/link";
-import { contacts, type Locale } from "@/lib/constants";
-import { localizedPath } from "@/lib/i18n";
+import { type Locale } from "@/lib/constants";
+import { localizedPath } from "@/lib/locale-path";
+import type { SiteContacts } from "@/lib/site-types";
 import type { Messages } from "@/messages/types";
 import { BrandLogo } from "@/components/BrandLogo";
 
-export function Footer({ locale, dict }: { locale: Locale; dict: Messages }) {
+export function Footer({
+  locale,
+  dict,
+  contacts,
+}: {
+  locale: Locale;
+  dict: Messages;
+  contacts: SiteContacts;
+}) {
   const links = [
     { href: localizedPath(locale, "/about"), label: dict.nav.about },
     { href: localizedPath(locale, "/services"), label: dict.nav.services },

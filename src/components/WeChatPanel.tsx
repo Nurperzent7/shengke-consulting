@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { contacts } from "@/lib/constants";
+import type { SiteContacts } from "@/lib/site-types";
 import type { Messages } from "@/messages/types";
 
 export function WeChatPanel({
   dict,
+  contacts,
   embedded = false,
 }: {
   dict: Messages;
+  contacts: SiteContacts;
   embedded?: boolean;
 }) {
   const [copied, setCopied] = useState(false);

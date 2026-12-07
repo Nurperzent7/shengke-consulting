@@ -19,10 +19,12 @@ export async function POST(request: Request) {
 
     const ip = clientIp(request);
     const limited = rateLimit(`consultation:${ip}`, 8, 60_000);
-    if (!limited.ok) {
+    const globalLimited = rateLimit("consultation:global", 120, 60_000);
+    if (!limited.ok || !globalLimited.ok) {
+      const retryAfter = Math.max(limited.retryAfterSec, globalLimited.retryAfterSec);
       return NextResponse.json(
         { ok: false, error: "rate_limited" },
-        { status: 429, headers: { "Retry-After": String(limited.retryAfterSec) } },
+        { status: 429, headers: { "Retry-After": String(retryAfter) } },
       );
     }
 

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE } from "@/lib/admin-auth";
+import { ADMIN_COOKIE, bumpSessionVersion, isAuthorizedRequest } from "@/lib/admin-auth";
 
-export async function POST() {
+export async function POST(request: Request) {
+  if (await isAuthorizedRequest(request)) {
+    await bumpSessionVersion();
+  }
+
   const response = NextResponse.json({ ok: true });
   response.cookies.set({
     name: ADMIN_COOKIE,

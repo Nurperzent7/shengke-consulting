@@ -14,7 +14,7 @@ import {
   Globe2,
 } from "lucide-react";
 import { serviceSlugs, type Locale } from "@/lib/constants";
-import { getLocale, localizedPath, t } from "@/lib/i18n";
+import { getLocale, localizedPath, tAsync } from "@/lib/i18n";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const icons = [
@@ -35,7 +35,7 @@ export default async function HomePage({
 }) {
   const { locale: raw } = await params;
   const locale = getLocale(raw);
-  const dict = t(locale);
+  const dict = await tAsync(locale);
   const previewServices = serviceSlugs.slice(0, 6);
   const stats = [
     dict.stats.clients,
@@ -273,7 +273,7 @@ function Cta({
   dict,
 }: {
   locale: Locale;
-  dict: ReturnType<typeof t>;
+  dict: Awaited<ReturnType<typeof tAsync>>;
 }) {
   return (
     <section className="pb-[clamp(4rem,7vw,6rem)]">

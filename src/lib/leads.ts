@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { getPool, hasDatabase } from "@/lib/db";
 
 export type LeadStatus = "new" | "contacted" | "done" | "spam";
 
@@ -34,25 +35,6 @@ type LeadInput = {
 const MAX_LEADS = 500;
 const memoryLeads: LeadRecord[] = [];
 let schemaReady: Promise<void> | null = null;
-
-function hasDatabase(): boolean {
-  return Boolean(process.env.DATABASE_URL?.trim());
-}
-
-async function getPool() {
-  const { default: pg } = await import("pg");
-  const globalForPg = globalThis as typeof globalThis & {
-    __shengkePgPool?: import("pg").Pool;
-  };
-  if (!globalForPg.__shengkePgPool) {
-    globalForPg.__shengkePgPool = new pg.Pool({
-      connectionString: process.env.DATABASE_URL,
-      max: 5,
-      ssl: process.env.PGSSLMODE === "disable" ? false : undefined,
-    });
-  }
-  return globalForPg.__shengkePgPool;
-}
 
 async function ensureSchema() {
   if (!hasDatabase()) return;
